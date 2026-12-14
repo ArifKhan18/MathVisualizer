@@ -1,0 +1,157 @@
+@{
+    ViewData["Title"] = "3D Vector Angles";
+}
+
+@section HeadScripts {
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+}
+
+<section class="page-header">
+    <div>
+        <h1 class="page-title">3D Vector Acute Angles Visualizer</h1>
+        <p class="page-subtitle">Compute vector PQ, magnitude, direction cosines, and acute coordinate-axis angles in 3D space.</p>
+    </div>
+    <div class="formula-pill">
+        cos(&theta;) = v<sub>axis</sub> / |PQ| &nbsp;|&nbsp; Acute: &theta; &gt; 90&deg; &rArr; 180&deg; &minus; &theta;
+    </div>
+</section>
+
+<div class="workspace-grid">
+    <div class="sidebar-col">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">3D Endpoints</h2>
+            </div>
+            <div class="card-body">
+                <form id="vector-form" novalidate>
+                    <div class="input-group-block">
+                        <div class="group-label"><span class="dot dot-amber"></span> <span>Start Point P (x<sub>1</sub>, y<sub>1</sub>, z<sub>1</sub>)</span></div>
+                        <div class="coord-row-3">
+                            <div class="field">
+                                <label for="x1">x1</label>
+                                <input id="x1" name="x1" type="number" step="any" value="1" required />
+                            </div>
+                            <div class="field">
+                                <label for="y1">y1</label>
+                                <input id="y1" name="y1" type="number" step="any" value="-3" required />
+                            </div>
+                            <div class="field">
+                                <label for="z1">z1</label>
+                                <input id="z1" name="z1" type="number" step="any" value="2" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group-block">
+                        <div class="group-label"><span class="dot dot-cyan"></span> <span>End Point Q (x<sub>2</sub>, y<sub>2</sub>, z<sub>2</sub>)</span></div>
+                        <div class="coord-row-3">
+                            <div class="field">
+                                <label for="x2">x2</label>
+                                <input id="x2" name="x2" type="number" step="any" value="3" required />
+                            </div>
+                            <div class="field">
+                                <label for="y2">y2</label>
+                                <input id="y2" name="y2" type="number" step="any" value="-5" required />
+                            </div>
+                            <div class="field">
+                                <label for="z2">z2</label>
+                                <input id="z2" name="z2" type="number" step="any" value="1" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" id="btn-calculate" class="btn btn-primary">Calculate</button>
+                        <button type="button" id="btn-demo" class="btn btn-demo">Load Demo</button>
+                    </div>
+
+                    <div id="warning-banner" class="banner banner-warning" role="status"></div>
+                    <div id="error-banner" class="banner banner-error" role="alert"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Vector &amp; Angle Analysis</h2>
+            </div>
+            <div class="card-body">
+                <div class="result-stack">
+                    <div class="metric-pair">
+                        <div class="result-tile indigo">
+                            <div class="result-label">Vector PQ</div>
+                            <div class="result-value" id="vector-notation">—</div>
+                        </div>
+                        <div class="result-tile">
+                            <div class="result-label">Magnitude |PQ|</div>
+                            <div class="result-value" id="vector-magnitude">—</div>
+                        </div>
+                    </div>
+
+                    <table class="angle-table" aria-label="Direction Cosines and Angles">
+                        <thead>
+                            <tr>
+                                <th>Axis</th>
+                                <th>Dir. Cosine</th>
+                                <th>Raw Angle</th>
+                                <th>Acute Angle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="axis-badge axis-x">X</span></td>
+                                <td id="cos-alpha">—</td>
+                                <td id="raw-x">—</td>
+                                <td><span class="acute-pill" id="acute-x">—</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="axis-badge axis-y">Y</span></td>
+                                <td id="cos-beta">—</td>
+                                <td id="raw-y">—</td>
+                                <td><span class="acute-pill" id="acute-y">—</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="axis-badge axis-z">Z</span></td>
+                                <td id="cos-gamma">—</td>
+                                <td id="raw-z">—</td>
+                                <td><span class="acute-pill" id="acute-z">—</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card viz-card">
+        <div class="card-header">
+            <h2 class="card-title">Interactive 3D Space (Three.js)</h2>
+            <div class="viz-header-right">
+                <button type="button" id="btn-reset-view" class="btn btn-subtle">Reset Camera</button>
+            </div>
+        </div>
+        <div class="canvas-wrap dark-viewport">
+            <div id="three-container" aria-label="3D Vector Interactive Visualization"></div>
+            <div class="viz-legend">
+                <span class="legend-item"><span class="dot" style="background:#ef4444"></span> X-Axis</span>
+                <span class="legend-item"><span class="dot" style="background:#10b981"></span> Y-Axis</span>
+                <span class="legend-item"><span class="dot" style="background:#0ea5e9"></span> Z-Axis</span>
+                <span class="legend-item"><span class="dot dot-amber"></span> P</span>
+                <span class="legend-item"><span class="dot dot-cyan"></span> Q</span>
+                <span class="legend-item"><span class="legend-line" style="background:#818cf8"></span> Vector PQ</span>
+            </div>
+            <div class="orbit-hint">Drag to orbit &middot; Scroll to zoom &middot; Right-drag to pan</div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="module" src="~/js/vector-angle.js" asp-append-version="true"></script>
+}

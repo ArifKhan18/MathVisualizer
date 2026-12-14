@@ -1,0 +1,125 @@
+@{
+    ViewData["Title"] = "2D Section Ratio";
+}
+
+<section class="page-header">
+    <div>
+        <h1 class="page-title">2D Section Ratio Visualizer</h1>
+        <p class="page-subtitle">Compute Internal (R) and External (R&prime;) division points of line segment PQ in ratio m<sub>1</sub> : m<sub>2</sub>.</p>
+    </div>
+    <div class="formula-pill">
+        R = (m<sub>1</sub>Q + m<sub>2</sub>P) / (m<sub>1</sub> + m<sub>2</sub>) &nbsp;|&nbsp; R&prime; = (m<sub>1</sub>Q &minus; m<sub>2</sub>P) / (m<sub>1</sub> &minus; m<sub>2</sub>)
+    </div>
+</section>
+
+<div class="workspace-grid">
+    <div class="sidebar-col">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Coordinates &amp; Ratio</h2>
+            </div>
+            <div class="card-body">
+                <form id="section-form" novalidate>
+                    <div class="input-group-block">
+                        <div class="group-label"><span class="dot dot-indigo"></span> <span>Point P (x<sub>1</sub>, y<sub>1</sub>)</span></div>
+                        <div class="coord-row-2">
+                            <div class="field">
+                                <label for="x1">x1</label>
+                                <input id="x1" name="x1" type="number" step="any" value="2" required />
+                            </div>
+                            <div class="field">
+                                <label for="y1">y1</label>
+                                <input id="y1" name="y1" type="number" step="any" value="3" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group-block">
+                        <div class="group-label"><span class="dot dot-cyan"></span> <span>Point Q (x<sub>2</sub>, y<sub>2</sub>)</span></div>
+                        <div class="coord-row-2">
+                            <div class="field">
+                                <label for="x2">x2</label>
+                                <input id="x2" name="x2" type="number" step="any" value="8" required />
+                            </div>
+                            <div class="field">
+                                <label for="y2">y2</label>
+                                <input id="y2" name="y2" type="number" step="any" value="9" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group-block">
+                        <div class="group-label"><span class="dot dot-emerald"></span> <span>Division Ratio (m<sub>1</sub> : m<sub>2</sub>)</span></div>
+                        <div class="coord-row-2">
+                            <div class="field">
+                                <label for="m1">m1</label>
+                                <input id="m1" name="m1" type="number" step="any" value="2" required />
+                            </div>
+                            <div class="field">
+                                <label for="m2">m2</label>
+                                <input id="m2" name="m2" type="number" step="any" value="1" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" id="btn-calculate" class="btn btn-primary">Calculate</button>
+                        <button type="button" id="btn-demo" class="btn btn-demo">Load Demo</button>
+                    </div>
+
+                    <div id="warning-banner" class="banner banner-warning" role="status"></div>
+                    <div id="error-banner" class="banner banner-error" role="alert"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Division Results</h2>
+            </div>
+            <div class="card-body">
+                <div class="result-stack">
+                    <div class="result-tile emerald">
+                        <div class="result-label">
+                            <span>Internal Division (R)</span>
+                            <span>m<sub>1</sub> + m<sub>2</sub></span>
+                        </div>
+                        <div class="result-value" id="internal-result">—</div>
+                        <div class="result-meta" id="internal-formula">Waiting for calculation...</div>
+                    </div>
+
+                    <div class="result-tile rose">
+                        <div class="result-label">
+                            <span>External Division (R&prime;)</span>
+                            <span>m<sub>1</sub> &minus; m<sub>2</sub></span>
+                        </div>
+                        <div class="result-value" id="external-result">—</div>
+                        <div class="result-meta" id="external-formula">Waiting for calculation...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card viz-card">
+        <div class="card-header">
+            <h2 class="card-title">2D Coordinate Plane</h2>
+            <div class="viz-header-right">
+                <span class="coord-readout" id="cursor-coords">Hover canvas for (x, y)</span>
+            </div>
+        </div>
+        <div class="canvas-wrap">
+            <canvas id="section-canvas" aria-label="2D Section Ratio Coordinate Plot"></canvas>
+            <div class="viz-legend">
+                <span class="legend-item"><span class="legend-line solid-indigo"></span> Segment PQ</span>
+                <span class="legend-item"><span class="legend-line dashed-rose"></span> External Extension</span>
+                <span class="legend-item"><span class="dot dot-emerald"></span> Internal R</span>
+                <span class="legend-item"><span class="dot dot-rose"></span> External R&prime;</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/section-ratio.js" asp-append-version="true"></script>
+}

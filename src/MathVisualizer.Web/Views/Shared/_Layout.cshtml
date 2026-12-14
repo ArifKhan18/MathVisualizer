@@ -1,0 +1,52 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "SectionRatio";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — MathVisualizer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M7 23 L16 8 L25 23 M11 18 H21' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("HeadScripts", required: false)
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" asp-controller="SectionRatio" asp-action="Index">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 19L12 5l9 14" />
+                        <path d="M7.5 14.5h9" />
+                        <circle cx="12" cy="5" r="1.5" fill="currentColor" />
+                    </svg>
+                </span>
+                <span class="brand-name">MathVisualizer</span>
+                <span class="brand-tag">.NET 8 MVC</span>
+            </a>
+
+            <nav class="nav-tabs" aria-label="Primary Navigation">
+                <a class="nav-tab @(currentController.Equals("SectionRatio", StringComparison.OrdinalIgnoreCase) ? "active" : "")"
+                   asp-controller="SectionRatio" asp-action="Index" id="nav-2d">
+                    2D Section Ratio
+                </a>
+                <a class="nav-tab @(currentController.Equals("VectorAngle", StringComparison.OrdinalIgnoreCase) ? "active" : "")"
+                   asp-controller="VectorAngle" asp-action="Index" id="nav-3d">
+                    3D Vector Angles
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-shell">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <span>MathVisualizer &middot; ASP.NET Core 8 MVC &middot; Clean Architecture &amp; SOLID</span>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

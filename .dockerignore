@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.git/
+.gitignore
+.vs/
+.vscode/
+.idea/
+screenshots/
+*.pptx
+*.md
+Dockerfile
+.dockerignore
+render.yaml
