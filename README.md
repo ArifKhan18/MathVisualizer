@@ -2,6 +2,9 @@
 
 Interactive 2D & 3D Geometry Visualizer built with **C# ASP.NET Core 8 MVC**, **Clean Architecture**, and **SOLID** principles.
 
+- **Live Demo (Render.com):** https://mathvisualizer-58hu.onrender.com
+- **Canva Presentation (5 Slides):** https://www.canva.com/d/Rmd219sBf4ehbp7
+
 ## Architecture
 
 ```
